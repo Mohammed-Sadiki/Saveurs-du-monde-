@@ -1,29 +1,67 @@
 {
   "expo": {
-    "name": "tp",
-    "slug": "tp",
+    "name": "Saveurs du Monde",
+    "slug": "saveurs-du-monde",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "saveursdumonde",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0f0f1a"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.saveursdumonde.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "L'application a besoin d'accéder à la caméra pour photographier votre plat préparé à partager.",
+        "NSPhotoLibraryUsageDescription": "L'application accède à vos photos pour que vous puissiez choisir ou enregistrer une image de plat.",
+        "NSContactsUsageDescription": "L'application accède à vos contacts uniquement pour vous permettre de partager votre photo avec une personne de votre choix (liste limitée)."
+      }
     },
     "android": {
+      "package": "com.saveursdumonde.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0f0f1a"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_CONTACTS"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "L'application accède à vos photos pour que vous puissiez choisir une image de plat.",
+          "cameraPermission": "L'application a besoin d'accéder à la caméra pour photographier votre plat préparé à partager."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "L'application accède à vos contacts uniquement pour vous permettre de partager votre photo avec une personne de votre choix."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#f5a623",
+          "defaultChannel": "recette",
+          "sounds": []
+        }
+      ],
+      "expo-localization"
+    ]
   }
 }
